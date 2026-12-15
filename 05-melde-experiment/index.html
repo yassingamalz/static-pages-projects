@@ -89,7 +89,7 @@ select{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:12px
     <div class="bar">
       <button class="go" id="play">إيقاف مؤقت</button>
       <button class="hot" id="tune">اضبط طول الوتر على الرنين</button>
-      <button id="snapL">ضع المؤشرين على L</button>
+      <button id="snapL">المؤشرين على الوتر كله</button>
       <button id="snap">ضع المؤشرين على λ</button>
       <button id="rec2">سجّل في الجدول</button>
       <button id="reset">إعادة الضبط</button>
@@ -105,7 +105,7 @@ select{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:12px
       <select id="mode"><option value="t">عرضي: الوتر يهتز بتردد f</option><option value="l">طولي: الوتر يهتز بتردد f/2</option></select></div>
     <h3 style="margin-top:12px">اضبط m على رنين بعدد عروات كلي N</h3>
     <div class="chips" id="chips"></div>
-    <p class="small">D هو طول الوتر كله من المهتز إلى البكرة. أما L في القانون λ = 2L/n فهو جزء منه فقط (انظر الجدول).</p>
+    <p class="small">D هو طول الوتر كله من المهتز إلى البكرة. أما L في القانون λ = 2L/n فهو الطول الذي تحدده بالمؤشرين الأصفرين على المسطرة.</p>
   </div>
 </div>
 </div></section>
@@ -125,7 +125,7 @@ select{font:inherit;font-size:16px;width:100%;min-height:44px;border-radius:12px
   <div class="kpi"><span>سرعة الموجة</span><b id="kV"></b><small>v = √(T / μ)</small></div>
   <div class="kpi"><span>الطول الموجي</span><b id="kL"></b><small>λ = v / f</small></div>
   <div class="kpi"><span>عدد العروات الكلي</span><b id="kN"></b><small>N = 2D / λ</small></div>
-  <div class="kpi"><span>الطول L وعدد العروات n</span><b id="kLn"></b><small id="kLs">n = N − 2</small></div>
+  <div class="kpi"><span>الطول L وعدد العروات n</span><b id="kLn"></b><small id="kLs">من المؤشرين على المسطرة</small></div>
   <div class="kpi hot"><span>أقرب تردد رنين للمهتز</span><b id="kF"></b><small id="kD"></small></div>
 </div>
 </div></section>
@@ -164,10 +164,10 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
 </style>
 <section id="table"><div class="wrap">
 <h2>كيف نبني الجدول بالقانون λ = 2L/n</h2>
-<p class="lede">في كل صف نثبّت كتلة m ونحرّك المهتز أو البكرة حتى تظهر عروات ثابتة. بعدها نعدّ العروات ونقيس L بالمسطرة، ومن الاثنين نحسب λ.</p>
+<p class="lede">في كل صف نثبّت كتلة m ونحرّك المهتز أو البكرة حتى تظهر عروات ثابتة. بعدها نحدد بالمؤشرين طولًا L بين عقدتين، ونعدّ العروات بينهما n، ومن الاثنين نحسب λ.</p>
 <div class="how">
-  <div><b>ما هو L؟</b><p>الطول بين العقدة الثانية والعقدة قبل الأخيرة. نستبعد أول عروة لأن طرف الوتر عند المهتز يتحرك معه فلا يكون عقدة تامة، ونستبعد آخر عروة لأن نقطة تلامس الوتر مع البكرة صعب تحديدها بدقة.</p></div>
-  <div><b>ما هو n؟ وكيف نحصل عليه؟</b><p>n عدد العروات الموجودة داخل L فقط. نعدّ كل العروات على الوتر (N)، ثم نطرح الأولى والأخيرة:</p><div class="f">n = N − 2</div></div>
+  <div><b>ما هو L؟</b><p>الطول الذي تحدده بالمؤشرين الأصفرين على المسطرة. ضع كل مؤشر على عقدة (نقطة حمراء)، والمسافة بينهما هي L. ممكن تختار الوتر كله أو أي جزء منه.</p></div>
+  <div><b>ما هو n؟ وكيف نحصل عليه؟</b><p>n عدد العروات الموجودة بين المؤشرين. نعدّها على الوتر، والصفحة تعدّها لك وترقّمها 1، 2، 3 فوق الوتر. كل ما تحرك مؤشرًا من عقدة لعقدة يتغير n معه.</p></div>
   <div><b>لماذا λ = 2L/n؟</b><p>كل عروة طولها نصف طول موجي. إذن n عروة طولها n·λ/2، وهذا هو L:</p><div class="f tex" data-tex="L=n\,\dfrac{\lambda}{2}\ \Rightarrow\ \lambda=\dfrac{2L}{n}">L = n·λ/2 ⇒ λ = 2L/n</div></div>
 </div>
 <div class="warn" id="warn">غيّرت f أو μ أو M أو وضع المهتز بعد بدء التسجيل. امسح الجدول لتبدأ سلسلة جديدة، أو أرجع القيم كما كانت.</div>
@@ -179,9 +179,9 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
 </div>
 <p id="msg"></p>
 <div class="tcard">
-  <div class="scroll"><table><thead><tr><th>m<small>g</small></th><th>N<small>كل العروات</small></th><th>L<small>cm</small></th><th>n<small>N − 2</small></th><th>λ = 2L/n<small>cm</small></th><th>λ²<small>cm²</small></th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>m<small>g</small></th><th>L<small>cm</small></th><th>n<small>عروات داخل L</small></th><th>λ = 2L/n<small>cm</small></th><th>λ²<small>cm²</small></th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
   <div class="ex" id="ex"></div>
-  <p class="note">القراءات محاكاة: يضاف لقياس L خطأ عشوائي صغير (حتى ±0.6%) حتى يشبه القياس بالمسطرة في المعمل. في كل صف يُضبط طول الوتر D على أقرب رنين فيه 3 عروات أو أكثر.</p>
+  <p class="note">القراءات محاكاة: يضاف لقياس L خطأ عشوائي صغير (حتى ±0.6%) حتى يشبه القياس بالمسطرة في المعمل. في الملء التلقائي يُضبط طول الوتر D على أقرب رنين، ويؤخذ L على الوتر كله.</p>
 </div>
 </div></section>
 
@@ -235,7 +235,7 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
   <div><h3>الشد من الكتلة المعلقة</h3><div class="tex" data-tex="T=(m+M)\,g">T = (m + M) g</div><p>m الكتلة المتغيرة (تبدأ من صفر)، M كتلة الكفة، و g = 9.81 m/s².</p></div>
   <div><h3>سرعة الموجة في الوتر</h3><div class="tex" data-tex="v=\sqrt{\dfrac{T}{\mu}}">v = √(T / μ)</div><p>μ كتلة وحدة الأطوال من الوتر.</p></div>
   <div><h3>شرط الرنين</h3><div class="tex" data-tex="f_N=\dfrac{N\,v}{2D}">f_N = N v / 2D</div><p>N عدد كل العروات، و D طول الوتر الكلي. في الوضع الطولي يهتز الوتر بنصف تردد المهتز.</p></div>
-  <div><h3>الطول الموجي من القياس</h3><div class="tex" data-tex="\lambda=\dfrac{2L}{n},\quad n=N-2">λ = 2L/n ، n = N − 2</div><p>L الطول بدون أول عروة وآخر عروة، و n عدد العروات داخله.</p></div>
+  <div><h3>الطول الموجي من القياس</h3><div class="tex" data-tex="\lambda=\dfrac{2L}{n}">λ = 2L/n</div><p>L الطول المحدد بين عقدتين، و n عدد العروات داخله.</p></div>
   <div><h3>العلاقة الخطية للرسم</h3><div class="tex" data-tex="\lambda^2=\dfrac{g}{f^2\mu}\,m+\dfrac{gM}{f^2\mu}">λ² = [g/(f²μ)] m + gM/(f²μ)</div><p>الميل = g/(f²μ)، ومنه g = الميل × f² × μ.</p></div>
 </div>
 <div class="nodes">
@@ -255,8 +255,8 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
 <ol>
   <li>ثبّت تردد المهتز f، واختر كتلة الكفة M وسجّلها.</li>
   <li>ضع الكتلة m، ثم حرّك المهتز أو البكرة (أي غيّر D) حتى تظهر عروات ثابتة وواضحة.</li>
-  <li>عدّ كل العروات N، واستبعد الأولى والأخيرة، فيكون n = N − 2.</li>
-  <li>قِس بالمسطرة الطول L من العقدة الثانية إلى العقدة قبل الأخيرة.</li>
+  <li>اختر عقدتين على الوتر، وعدّ العروات بينهما: هذا هو n.</li>
+  <li>قِس بالمسطرة الطول L بين العقدتين اللتين اخترتهما.</li>
   <li>احسب λ = 2L/n ثم λ²، واكتب الصف في الجدول. كرّر مع m = 0، 10، 20 ... 60 g.</li>
   <li>ارسم λ² مقابل m، واحسب الميل من مثلث على الخط، ثم g = الميل × f² × μ.</li>
 </ol>
@@ -305,8 +305,6 @@ function sync(){
  $('kV').textContent=r.v.toFixed(2)+' m/s';
  $('kL').textContent=(r.lam*100).toFixed(1)+' cm';
  $('kN').textContent=r.Nf.toFixed(2);
- if(on&&r.N>=3){$('kLn').textContent=`${(r.L*100).toFixed(1)} cm · n = ${r.n}`;$('kLs').textContent=`n = ${r.N} − 2`}
- else{$('kLn').textContent='—';$('kLs').textContent=on?'N أقل من 3':'يحتاج رنين'}
  $('kF').textContent=r.fnD.toFixed(2)+' Hz';
  $('kD').textContent='Δ = '+(r.det*100).toFixed(1)+'%  ·  N = '+r.N;
  $('pill').className='pill'+(on?' on':'');
@@ -322,8 +320,8 @@ $('mode').addEventListener('change',e=>{S.mode=e.target.value;sync()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.m=Math.round(mFor(+b.dataset.n)*1000)/1000;sync();setCalL()});
 $('play').addEventListener('click',()=>{run=!run;$('play').textContent=run?'إيقاف مؤقت':'تشغيل'});
 $('reset').addEventListener('click',()=>{Object.assign(S,DEF);phase=0;cal.b=null;sync()});
-function tuneD(o){const lam=calc(o).lam;let N=Math.max(3,Math.round(2*o.D/lam));while(N>3&&N*lam/2>2)N--;while(N*lam/2<0.4)N++;const D=N*lam/2;return D<=2?{D,N}:null}
-$('tune').addEventListener('click',()=>{const t=tuneD(S);if(!t){say('hmsg','الطول الموجي كبير جدًا: حتى 3 عروات تحتاج وترًا أطول من 2 m. قلّل الكتلة أو زوّد التردد.');return}S.D=Math.round(t.D*1000)/1000;sync();setCalL()});
+function tuneD(o){const lam=calc(o).lam;let N=Math.max(2,Math.round(2*o.D/lam));while(N>2&&N*lam/2>2)N--;while(N*lam/2<0.4)N++;const D=N*lam/2;return D<=2?{D,N}:null}
+$('tune').addEventListener('click',()=>{const t=tuneD(S);if(!t){say('hmsg','الطول الموجي كبير جدًا: حتى عروتين تحتاجان وترًا أطول من 2 m. قلّل الكتلة أو زوّد التردد.');return}S.D=Math.round(t.D*1000)/1000;sync();setCalL()});
 
 function dark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 function pal(){return dark()?{ink:'#f3eff7',mut:'#b6abc1',grid:'#34273f',main:'#d9c4ff',pt:'#4ee6ff'}:{ink:'#1d1426',mut:'#5f5569',grid:'#e4dbec',main:'#2a0f3d',pt:'#2a0f3d'}}
@@ -332,7 +330,8 @@ function prep(cv){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight
 /* ---------- simulation ---------- */
 const sim=$('sim');
 let geo=null,cal={a:0,b:null},drag=null,lastMeas='';
-function setCalL(){const r=calc();if(r.N>=3){cal.a=S.D/r.N;cal.b=S.D*(r.N-1)/r.N}else{cal.a=0;cal.b=S.D}if(!run)drawSim()}
+function setCalL(){cal.a=0;cal.b=S.D;if(!run)drawSim()}
+function sel(r){const seg=S.D/r.N,lo=Math.min(cal.a,cal.b),hi=Math.max(cal.a,cal.b),L=hi-lo,nf=L/seg,n=Math.round(nf),on=k=>Math.abs(k/seg-Math.round(k/seg))<0.04;return {lo,hi,L,n,nf,ok:r.A>0.5&&n>=1&&on(lo)&&on(hi)}}
 function setCalLam(){const r=calc(),N=r.N;if(N>=4){cal.a=S.D/N;cal.b=3*S.D/N}else if(N>=2){cal.a=0;cal.b=2*S.D/N}else{cal.a=0;cal.b=S.D}if(!run)drawSim()}
 function drawSim(){
  const [x,w,h]=prep(sim),r=calc();
@@ -357,8 +356,6 @@ function drawSim(){
  x.strokeStyle='#cdbbe6';x.lineWidth=1.5;x.beginPath();x.moveTo(x1+R,yS+R);x.lineTo(x1+R,top);x.stroke();
  x.fillStyle='#9d8bb8';x.beginPath();x.roundRect(x1+R-mw/2,top,mw,bot-top,6);x.fill();
  x.fillStyle='#2a0f3d';x.font=`600 12px ${FONT}`;x.save();x.direction='ltr';x.fillText('m+M',x1+R,top+(bot-top)/2+4);x.restore();
- // excluded loops shading
- if(res&&N>=3){x.fillStyle='#ffffff0a';x.fillRect(x0,yS-amp-6,seg,2*amp+12);x.fillRect(x1-seg,yS-amp-6,seg,2*amp+12)}
  // envelope + string
  const Ns=Math.max(60,Math.round(len/3));
  if(amp>3){x.setLineDash([4,5]);x.strokeStyle='#4ee6ff55';x.lineWidth=1;
@@ -370,16 +367,17 @@ function drawSim(){
  const dot=X=>{x.fillStyle='#ff2e2e';x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.arc(X,yS,5.5,0,7);x.fill();x.stroke()};
  dot(x0);dot(x1);if(res)for(let k=1;k<N;k++)dot(x0+seg*k);
  x.font=`12px ${FONT}`;x.fillStyle='#ff8a8a';x.save();x.textAlign='left';x.fillText('نقطة ثابتة',x0+6,yS+26);x.restore();
- // loop labels + L bracket
- const yt=yS-amp-14;
- if(res&&N>=3){
+ // loops between the two pointers + L bracket
+ if(cal.b==null){cal.a=0;cal.b=S.D}
+ cal.a=Math.min(S.D,Math.max(0,cal.a));cal.b=Math.min(S.D,Math.max(0,cal.b));
+ const sl=sel(r),yt=yS-amp-14;
+ if(res&&sl.L>0.005){
   x.textAlign='center';
-  if(seg>44){x.font=`12px ${FONT}`;x.fillStyle='#b9a6d3';x.fillText('مستبعدة',x0+seg/2,yt);x.fillText('مستبعدة',x1-seg/2,yt)}
-  if(seg>18){x.font=`600 13px ${FONT}`;x.fillStyle='#4ee6ff';x.save();x.direction='ltr';for(let k=1;k<=N-2;k++)x.fillText(k,x0+seg*(k+0.5),yt);x.restore()}
-  const yb=Math.max(66,yS-amp-40),A=x0+seg,B=x1-seg;
+  if(seg>18){x.font=`600 13px ${FONT}`;x.fillStyle='#4ee6ff';x.save();x.direction='ltr';let c=0;for(let j=0;j<N;j++){const mid=(j+0.5)*S.D/N;if(mid>sl.lo&&mid<sl.hi)x.fillText(++c,x0+seg*(j+0.5),yt)}x.restore()}
+  const yb=Math.max(66,yS-amp-40),A=px(sl.lo),B=px(sl.hi);
   x.strokeStyle='#ff6b4a';x.lineWidth=2;x.beginPath();x.moveTo(A,yb+9);x.lineTo(A,yb);x.lineTo(B,yb);x.lineTo(B,yb+9);x.stroke();
-  x.save();x.direction='ltr';x.font=`600 14px ${FONT}`;x.fillStyle='#ffb3a2';x.fillText(`L = ${(r.L*100).toFixed(1)} cm ,  n = ${N-2}`,(A+B)/2,yb-8);x.restore();
- }else if(res){x.font=`13px ${FONT}`;x.fillStyle='#ffb3a2';x.textAlign='center';x.fillText('عدد العروات أقل من 3: لا يوجد L بعد استبعاد الأولى والأخيرة',(x0+x1)/2,Math.max(66,yS-amp-24))}
+  x.save();x.direction='ltr';x.font=`600 14px ${FONT}`;x.fillStyle='#ffb3a2';x.fillText(`L = ${(sl.L*100).toFixed(1)} cm ,  n = ${sl.ok?sl.n:'≈ '+sl.nf.toFixed(1)}`,(A+B)/2,yb-8);x.restore();
+ }
  // ruler
  const Dcm=Math.round(S.D*100),pcm=len/(S.D*100),minor=pcm>=4?1:pcm>=1.6?2:5,major=pcm*10>=34?10:20;
  x.fillStyle='#f4e9c9';x.beginPath();x.roundRect(x0-6,ry,len+12,26,4);x.fill();
@@ -387,8 +385,6 @@ function drawSim(){
  for(let c=0;c<=Dcm;c+=minor){const X=x0+c*pcm,t=c%major===0?13:c%5===0?8:5;x.beginPath();x.moveTo(X,ry);x.lineTo(X,ry+t);x.stroke();if(c%major===0)x.fillText(c,X,ry+23)}
  x.textAlign='left';x.fillStyle='#cdbbe6';x.font=`11px ${FONT}`;x.fillText('cm',x1+10,ry+18);x.restore();
  // calipers
- if(cal.b==null){const r2=calc();cal.a=r2.N>=3?S.D/r2.N:0;cal.b=r2.N>=3?S.D*(r2.N-1)/r2.N:S.D}
- cal.a=Math.min(S.D,Math.max(0,cal.a));cal.b=Math.min(S.D,Math.max(0,cal.b));
  const A=px(cal.a),B=px(cal.b);
  x.setLineDash([5,4]);x.strokeStyle='#ffd23f';x.lineWidth=1.5;
  for(const X of[A,B]){x.beginPath();x.moveTo(X,yS-8);x.lineTo(X,ry);x.stroke()}
@@ -397,13 +393,13 @@ function drawSim(){
  const sg=Math.sign(B-A)||1;
  for(const [X,d] of[[A,sg],[B,-sg]]){x.fillStyle='#ffd23f';x.beginPath();x.moveTo(X,ya);x.lineTo(X+7*d,ya-4);x.lineTo(X+7*d,ya+4);x.fill()}
  for(const X of[A,B]){x.fillStyle='#ffd23f';x.strokeStyle='#2a0f3d';x.lineWidth=2;x.beginPath();x.arc(X,ry+13,9,0,7);x.fill();x.stroke()}
- const d=Math.abs(cal.b-cal.a)*100,lw=200*S.D/N,Lw=100*r.L,tags=[];
- if(res&&N>=3&&Math.abs(d-Lw)<0.5)tags.push('L');if(res&&Math.abs(d-lw)<0.5)tags.push('λ');if(res&&Math.abs(d-lw/2)<0.5)tags.push('λ/2');
+ const d=Math.abs(cal.b-cal.a)*100,lw=200*S.D/N,tags=[];
+ if(res&&Math.abs(d-lw)<0.5)tags.push('λ');if(res&&Math.abs(d-lw/2)<0.5)tags.push('λ/2');
  const lab=d.toFixed(1)+' cm'+(tags.length?'  = '+tags.join(' = '):''),mx=(A+B)/2;
  x.save();x.direction='ltr';x.font=`600 13px ${FONT}`;const tw=x.measureText(lab).width+14;
  x.fillStyle='#ffd23f';x.beginPath();x.roundRect(mx-tw/2,ya-28,tw,20,6);x.fill();x.fillStyle='#2a0f3d';x.textAlign='center';x.fillText(lab,mx,ya-13);x.restore();
- const t=`المسافة بين المؤشرين: ${d.toFixed(1)} cm · λ = v/f: ${(r.lam*100).toFixed(1)} cm`+(res&&N>=3?` · L على الوتر: ${Lw.toFixed(1)} cm`:'');
- if(t!==lastMeas){lastMeas=t;$('meas').textContent=t}
+ const t=sl.ok?`L بين المؤشرين = ${d.toFixed(1)} cm · عدد العروات بينهما n = ${sl.n} · λ = 2L/n = ${(200*sl.L/sl.n).toFixed(1)} cm · (λ = v/f = ${(r.lam*100).toFixed(1)} cm)`:`المسافة بين المؤشرين: ${d.toFixed(1)} cm · `+(r.A>0.5?'ضع المؤشرين على عقدتين (نقطتين حمراوين) ليظهر n':'الوتر ليس على رنين');
+ if(t!==lastMeas){lastMeas=t;$('meas').textContent=t;$('kLn').textContent=sl.ok?`${d.toFixed(1)} cm · n = ${sl.n}`:'—';$('kLs').textContent=sl.ok?`λ = 2L/n = ${(200*sl.L/sl.n).toFixed(1)} cm`:(r.A>0.5?'ضع المؤشرين على عقدتين':'يحتاج رنين')}
 }
 function simX(e){const b=sim.getBoundingClientRect();return e.clientX-b.left}
 sim.addEventListener('pointerdown',e=>{if(!geo)return;const X=simX(e),px=m=>geo.x0+m/S.D*geo.len,da=Math.abs(X-px(cal.a)),db=Math.abs(X-px(cal.b));
@@ -441,19 +437,19 @@ function drawRes(){
 }
 
 /* ---------- table ---------- */
-function rowFor(mkg){const o={...S,m:mkg},t=tuneD(o);if(!t)return null;const n=t.N-2;let L=t.D*n/t.N;L*=1+(Math.random()*2-1)*0.006;return {m:mkg,N:t.N,n,L,lam:2*L/n}}
+function rowFor(mkg){const o={...S,m:mkg},t=tuneD(o);if(!t)return null;const n=t.N;let L=t.D*(1+(Math.random()*2-1)*0.006);return {m:mkg,n,L,lam:2*L/n}}
 const f1=(v,d)=>v.toFixed(d);
 function table(){
- $('tb').innerHTML=data.length?data.map((d,i)=>`<tr><td>${f1(d.m*1000,0)}</td><td>${d.N}</td><td>${f1(d.L*100,1)}</td><td>${d.n}</td><td>${f1(d.lam*100,1)}</td><td>${f1((d.lam*100)**2,0)}</td><td><button data-i="${i}">حذف</button></td></tr>`).join(''):`<tr><td colspan="7" style="color:var(--mut)">لا توجد قراءات بعد. اضغط "املأ الجدول" أو سجّل قياسًا من المعمل.</td></tr>`;
+ $('tb').innerHTML=data.length?data.map((d,i)=>`<tr><td>${f1(d.m*1000,0)}</td><td>${f1(d.L*100,1)}</td><td>${d.n}</td><td>${f1(d.lam*100,1)}</td><td>${f1((d.lam*100)**2,0)}</td><td><button data-i="${i}">حذف</button></td></tr>`).join(''):`<tr><td colspan="6" style="color:var(--mut)">لا توجد قراءات بعد. اضغط "املأ الجدول" أو سجّل قياسًا من المعمل.</td></tr>`;
  const d=data[0];
- $('ex').innerHTML=d?`<b>مثال من الصف الأول:</b> عند m = ${f1(d.m*1000,0)} g ظهرت على الوتر N = ${d.N} عروات. استبعدنا الأولى والأخيرة فبقي n = ${d.N} − 2 = ${d.n}، وقسنا بالمسطرة L = ${f1(d.L*100,1)} cm. إذن <span class="ltr">λ = 2 × ${f1(d.L*100,1)} / ${d.n} = ${f1(d.lam*100,1)} cm</span> و <span class="ltr">λ² = ${f1((d.lam*100)**2,0)} cm²</span>.`:'سيظهر هنا حساب الصف الأول خطوة بخطوة.';
+ $('ex').innerHTML=d?`<b>مثال من الصف الأول:</b> عند m = ${f1(d.m*1000,0)} g حددنا بالمؤشرين L = ${f1(d.L*100,1)} cm، وعددنا العروات بينهما فكانت n = ${d.n}. إذن <span class="ltr">λ = 2 × ${f1(d.L*100,1)} / ${d.n} = ${f1(d.lam*100,1)} cm</span> و <span class="ltr">λ² = ${f1((d.lam*100)**2,0)} cm²</span>.`:'سيظهر هنا حساب الصف الأول خطوة بخطوة.';
 }
 function lockSeries(){const r=calc();if(!series)series={fs:r.fs,mu:S.mu,M:S.M}}
 function record(){
  const r=calc();
  if(r.A<=0.5){say('msg','الوتر ليس على رنين. اضغط "اضبط طول الوتر على الرنين" أولًا.');say('hmsg','الوتر ليس على رنين. اضغط "اضبط طول الوتر على الرنين" أولًا.');return false}
- if(r.N<3){say('msg','عدد العروات أقل من 3، فلا يبقى L بعد استبعاد الأولى والأخيرة.');say('hmsg','عدد العروات أقل من 3، فلا يبقى L بعد استبعاد الأولى والأخيرة.');return false}
- lockSeries();let L=r.L*(1+(Math.random()*2-1)*0.006);data.push({m:S.m,N:r.N,n:r.n,L,lam:2*L/r.n});data.sort((a,b)=>a.m-b.m);table();sync();return true;
+ const sl=sel(r);if(!sl.ok){const t='ضع المؤشرين الأصفرين على عقدتين (نقطتين حمراوين) أولًا.';say('msg',t);say('hmsg',t);return false}
+ lockSeries();let L=sl.L*(1+(Math.random()*2-1)*0.006);data.push({m:S.m,n:sl.n,L,lam:2*L/sl.n});data.sort((a,b)=>a.m-b.m);table();sync();return true;
 }
 $('rec').addEventListener('click',record);
 $('rec2').addEventListener('click',()=>{if(record())$('table').scrollIntoView({behavior:'smooth'})});
@@ -461,7 +457,7 @@ $('auto').addEventListener('click',()=>{data=[];series=null;lockSeries();for(con
  if(data.length<7)say('msg','بعض الكتل تحتاج وترًا أطول من 2 m بهذه القيم، فلم تُسجَّل.');table();sync()});
 $('clear').addEventListener('click',()=>{data=[];series=null;table();sync()});
 $('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;data.splice(+b.dataset.i,1);if(!data.length)series=null;table();sync()});
-$('copy').addEventListener('click',async()=>{const t='m_g,N,L_cm,n,lambda_cm,lambda2_cm2\n'+data.map(d=>[f1(d.m*1000,0),d.N,f1(d.L*100,2),d.n,f1(d.lam*100,2),f1((d.lam*100)**2,1)].join(',')).join('\n');
+$('copy').addEventListener('click',async()=>{const t='m_g,L_cm,n,lambda_cm,lambda2_cm2\n'+data.map(d=>[f1(d.m*1000,0),f1(d.L*100,2),d.n,f1(d.lam*100,2),f1((d.lam*100)**2,1)].join(',')).join('\n');
  try{await navigator.clipboard.writeText(t);$('copy').textContent='تم النسخ'}catch(_){$('copy').textContent='النسخ غير متاح هنا'}setTimeout(()=>$('copy').textContent='نسخ الجدول CSV',1800)});
 
 /* ---------- λ² vs m on graph paper (g, cm²) ---------- */
