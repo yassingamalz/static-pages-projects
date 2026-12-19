@@ -170,7 +170,7 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
   <div><b>ما هو n؟ وكيف نحصل عليه؟</b><p>n عدد العروات الموجودة بين المؤشرين. نعدّها على الوتر، والصفحة تعدّها لك وترقّمها 1، 2، 3 فوق الوتر. كل ما تحرك مؤشرًا من عقدة لعقدة يتغير n معه.</p></div>
   <div><b>لماذا λ = 2L/n؟</b><p>كل عروة طولها نصف طول موجي. إذن n عروة طولها n·λ/2، وهذا هو L:</p><div class="f tex" data-tex="L=n\,\dfrac{\lambda}{2}\ \Rightarrow\ \lambda=\dfrac{2L}{n}">L = n·λ/2 ⇒ λ = 2L/n</div></div>
 </div>
-<div class="warn" id="warn">غيّرت f أو μ أو M أو وضع المهتز بعد بدء التسجيل. امسح الجدول لتبدأ سلسلة جديدة، أو أرجع القيم كما كانت.</div>
+<div class="warn" id="warn">غيّرت f أو M أو وضع المهتز بعد بدء التسجيل. امسح الجدول لتبدأ سلسلة جديدة، أو أرجع القيم كما كانت.</div>
 <div class="acts">
   <button class="go" id="auto">املأ الجدول: m من 0 إلى 60 g</button>
   <button id="rec">سجّل القياس الحالي</button>
@@ -198,15 +198,15 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
 </style>
 <section id="graph"><div class="wrap">
 <h2>الرسم البياني وميله</h2>
-<p class="lede">نرسم λ² على المحور الرأسي والكتلة m على الأفقي، على ورق رسم بياني بمربعات متساوية. الخط ممدود إلى الجزء السالب من محور m فيقطعه عند m = −M. الميل نحسبه من مثلث على الخط المستقيم، ومنه نحسب عجلة الجاذبية g.</p>
+<p class="lede">نرسم λ² على المحور الرأسي والكتلة m على الأفقي، على ورق رسم بياني بمربعات متساوية. الخط ممدود إلى الجزء السالب من محور m فيقطعه عند m = −M. الميل نحسبه من مثلث على الخط المستقيم، ومنه نحسب الكثافة الطولية للوتر μ، لأنها غير معروفة في التجربة.</p>
 <div class="two">
   <div class="card"><canvas class="ch" id="linC" aria-label="رسم λ² مقابل m" style="height:460px"></canvas></div>
   <div>
     <div class="big">
       <div class="acc"><span>الميل (cm²/g)</span><b id="aE">—</b></div>
       <div><span>الجزء المقطوع c (cm²)</span><b id="cE">—</b></div>
-      <div><span>g التجريبية (m/s²)</span><b id="gE">—</b></div>
-      <div><span>نسبة الخطأ عن 9.81</span><b id="gErr">—</b></div>
+      <div><span>μ من الميل (kg/m)</span><b id="gE">—</b></div>
+      <div><span>الفرق عن μ الحقيقية للوتر</span><b id="gErr">—</b></div>
       <div><span>M من الرسم (g)</span><b id="mE">—</b></div>
       <div><span>معامل التحديد R²</span><b id="r2">—</b></div>
     </div>
@@ -233,10 +233,10 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
 <p class="lede">الوتر مثبت من طرفيه، والموجة تنعكس عندهما. حين يحتوي طول الوتر D على عدد صحيح من أنصاف الطول الموجي تتكون موجة موقوفة ثابتة الشكل.</p>
 <div class="fx">
   <div><h3>الشد من الكتلة المعلقة</h3><div class="tex" data-tex="T=(m+M)\,g">T = (m + M) g</div><p>m الكتلة المتغيرة (تبدأ من صفر)، M كتلة الكفة، و g = 9.81 m/s².</p></div>
-  <div><h3>سرعة الموجة في الوتر</h3><div class="tex" data-tex="v=\sqrt{\dfrac{T}{\mu}}">v = √(T / μ)</div><p>μ كتلة وحدة الأطوال من الوتر.</p></div>
+  <div><h3>سرعة الموجة في الوتر</h3><div class="tex" data-tex="v=\sqrt{\dfrac{T}{\mu}}">v = √(T / μ)</div><p>μ كتلة وحدة الأطوال من الوتر. قيمتها مجهولة في التجربة، ونحسبها من ميل الرسم.</p></div>
   <div><h3>شرط الرنين</h3><div class="tex" data-tex="f_N=\dfrac{N\,v}{2D}">f_N = N v / 2D</div><p>N عدد كل العروات، و D طول الوتر الكلي. في الوضع الطولي يهتز الوتر بنصف تردد المهتز.</p></div>
   <div><h3>الطول الموجي من القياس</h3><div class="tex" data-tex="\lambda=\dfrac{2L}{n}">λ = 2L/n</div><p>L الطول المحدد بين عقدتين، و n عدد العروات داخله.</p></div>
-  <div><h3>العلاقة الخطية للرسم</h3><div class="tex" data-tex="\lambda^2=\dfrac{g}{f^2\mu}\,m+\dfrac{gM}{f^2\mu}">λ² = [g/(f²μ)] m + gM/(f²μ)</div><p>الميل = g/(f²μ)، ومنه g = الميل × f² × μ.</p></div>
+  <div><h3>العلاقة الخطية للرسم</h3><div class="tex" data-tex="\lambda^2=\dfrac{g}{f^2\mu}\,m+\dfrac{gM}{f^2\mu}">λ² = [g/(f²μ)] m + gM/(f²μ)</div><p>الميل = g/(f²μ)، ومنه μ = g / (الميل × f²).</p></div>
 </div>
 <div class="nodes">
   <div><b>العقدة</b><p>نقطة إزاحتها صفر طوال الوقت. المسافة بين عقدتين متتاليتين λ/2، وبين عقدة والعقدة بعد التالية λ كاملة.</p></div>
@@ -258,7 +258,7 @@ td button{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)
   <li>اختر عقدتين على الوتر، وعدّ العروات بينهما: هذا هو n.</li>
   <li>قِس بالمسطرة الطول L بين العقدتين اللتين اخترتهما.</li>
   <li>احسب λ = 2L/n ثم λ²، واكتب الصف في الجدول. كرّر مع m = 0، 10، 20 ... 60 g.</li>
-  <li>ارسم λ² مقابل m، واحسب الميل من مثلث على الخط، ثم g = الميل × f² × μ.</li>
+  <li>ارسم λ² مقابل m، واحسب الميل من مثلث على الخط، ثم μ = g / (الميل × f²).</li>
 </ol>
 </div></section>
 
@@ -284,7 +284,6 @@ const C=[
  {k:'f',l:'تردد المهتز f',u:'Hz',min:5,max:120,step:0.5,d:1,s:1},
  {k:'m',l:'الكتلة المتغيرة m',u:'g',min:0,max:0.5,step:0.001,d:0,s:1000},
  {k:'M',l:'كتلة الكفة M',u:'g',min:0.01,max:0.1,step:0.005,d:0,s:1000},
- {k:'mu',l:'الكثافة الطولية μ',u:'kg/m',min:0.0002,max:0.003,step:0.0001,d:4,s:1},
  {k:'D',l:'طول الوتر الكلي D',u:'cm',min:0.4,max:2,step:0.001,d:1,s:100},
  {k:'amp',l:'سعة العرض على الشاشة',u:'px',min:5,max:60,step:1,d:0,s:1}];
 $('ctl').innerHTML=C.map(c=>`<div class="ctl"><label for="i-${c.k}">${c.l}<output id="o-${c.k}"></output></label><input type="range" id="i-${c.k}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`).join('');
@@ -523,15 +522,16 @@ function drawLin(){
  x.save();x.direction='ltr';x.font=`12px ${FONT}`;x.textAlign='right';x.fillStyle=P.mut;x.fillText('dashed: theory',w-p.r-6,p.t+16);if(F){x.fillStyle='#ff6b4a';x.fillText('solid: best fit',w-p.r-6,p.t+32)}x.restore();
  // results + slope explanation
  if(F&&tri){
-  const aSI=F.a*0.1,g=aSI*ser.fs**2*ser.mu,ath=1e4*G/(ser.fs**2*ser.mu)/1000;
-  $('aE').textContent=F.a.toFixed(2);$('cE').textContent=F.c.toFixed(0);$('gE').textContent=g.toFixed(3);$('gErr').textContent=(Math.abs(g-G)/G*100).toFixed(2)+'%';$('mE').textContent=(F.c/F.a).toFixed(1);$('r2').textContent=F.r2.toFixed(4);
+  const aSI=F.a*0.1,mu=G/(aSI*ser.fs**2);
+  $('aE').textContent=F.a.toFixed(2);$('cE').textContent=F.c.toFixed(0);$('gE').textContent=mu.toFixed(5);$('gErr').textContent=(Math.abs(mu-ser.mu)/ser.mu*100).toFixed(2)+'%';$('mE').textContent=(F.c/F.a).toFixed(1);$('r2').textContent=F.r2.toFixed(4);
   const {x1,x2,y1,y2}=tri;
   $('slope').innerHTML=`<p><b>حساب الميل من المثلث على الرسم:</b> نأخذ نقطتين على الخط المستقيم نفسه، وليس على النقط المقاسة.</p>
   <p class="eq">(m₁ , λ²₁) = (${fmt(x1)} g , ${fmt(Math.round(y1))} cm²)<br>(m₂ , λ²₂) = (${fmt(x2)} g , ${fmt(Math.round(y2))} cm²)</p>
   <p class="eq">slope = (λ²₂ − λ²₁) / (m₂ − m₁) = ${fmt(Math.round(y2-y1))} / ${fmt(x2-x1)} = ${F.a.toFixed(2)} cm²/g</p>
   <p>بالوحدات الدولية: 1 cm²/g = 0.1 m²/kg، فالميل = <span class="ltr">${aSI.toFixed(4)} m²/kg</span>.</p>
-  <p class="eq">g = slope × f² × μ = ${aSI.toFixed(4)} × ${f1(ser.fs,1)}² × ${ser.mu} = ${g.toFixed(3)} m/s²</p>
-  <p style="margin:0;color:var(--mut)">الميل النظري g/(f²μ) = <span class="ltr">${ath.toFixed(2)} cm²/g</span>.</p>`;
+  <p>بما أن الميل = g / (f²μ)، نحسب الكثافة الطولية:</p>
+  <p class="eq">μ = g / (slope × f²) = 9.81 / (${aSI.toFixed(4)} × ${f1(ser.fs,1)}²) = ${mu.toFixed(5)} kg/m</p>
+  <p style="margin:0;color:var(--mut)">الكثافة الحقيقية للوتر في المحاكاة <span class="ltr">${ser.mu} kg/m</span>، والفرق ${(Math.abs(mu-ser.mu)/ser.mu*100).toFixed(2)}% بسبب خطأ القياس.</p>`;
  }else{for(const id of['aE','cE','gE','gErr','mE','r2'])$(id).textContent='—';$('slope').innerHTML='<p style="margin:0">سجّل قراءتين على الأقل في الجدول ليظهر حساب الميل خطوة بخطوة.</p>'}
 }
 
